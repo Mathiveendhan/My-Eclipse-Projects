@@ -159,15 +159,51 @@ public class Main2 {
 
 	public static void convertNameToLowerCase() {
 //		l1.stream().map(e->e.getName().toLowerCase()).forEach(System.out::println);
-		l1.stream().map(e->e.getName().toLowerCase()).forEach(e->System.out.println(e));
+		l1.stream().map(e -> e.getName().toLowerCase()).forEach(e -> System.out.println(e));
 	}
-	
+
 	public static void findEmployeeHaveACharacter() {
 //		l1.stream().filter(e->e.getName().toLowerCase().contains("a")).forEach(e->Employees.display(e));
-		l1.stream().filter(e->e.getName().toLowerCase().contains("a")).forEach(e->e.display(e));
-//		l1.stream().filter(e->e.getName().toLowerCase().contains("a")).forEach(Employees::display);
+//		l1.stream().filter(e->e.getName().toLowerCase().contains("a")).forEach(e->e.display(e));      //in java,you can access a static method using an object reference, but it is not recommended.
+		l1.stream().filter(e -> e.getName().toLowerCase().contains("a")).forEach(Employees::display);
 
 	}
+
+	public static void sortByLocationThenBySalaryDesc() {
+		l1.stream().sorted(Comparator.comparing(Employees::getLocation))
+				.sorted(Comparator.comparingDouble(e -> ((Employees) e).getSalary()).reversed())
+				.forEach(Employees::display);
+	}
+
+	public static void locHydDesignationJavaFullStack() {
+		List<Employees> ans=l1.stream().filter(e->e.getLocation().equalsIgnoreCase("hyderabad") && e.getDesignation().equalsIgnoreCase("Java full stack")).collect(Collectors.toList());
+		//ans.forEach(Employees::display);
+		ans.forEach(System.out::println);
+		}
+
+	public static void countJavaFullSTackDev() {
+		int total=(int)l1.stream().filter(e->e.getDesignation().equalsIgnoreCase("java full stack")).count();
+		System.out.println(total);
+	}
+	
+	public static void top2MostExperiencedFemale() {
+		l1.stream().filter(e->e.getGender().equals("F")).sorted(Comparator.comparingDouble(e->e.getSalary())).limit(2).forEach(Employees::display);
+	}
+	
+	public static void thirdHighestPaid() {
+//		l1.stream().sorted(Comparator.comparingDouble(e->e.getSalary())).skip(2).limit(1).forEach(e->Employees.display(e));
+		
+//		Employees e1=l1.stream().sorted(Comparator.comparingDouble(e->e.getSalary())).skip(2).limit(1).findFirst().get();
+//		Employees.display(e1);
+	
+		Employees.display(l1.stream().sorted(Comparator.comparingDouble(e->e.getSalary())).skip(2).limit(1).findFirst().get());   //findFirst() is used to put the first value in optional<> and get() is used to get the value from the optional<>
+	}
+	
+
+	public static void salaryGreaterThanAverageSalary() {
+		//double avgSalary=l1.stream().mapToDouble(e->e.getSalary()).average().orElse(0.0);
+	}
+
 
 	public static void main(String[] args) {
 
@@ -181,6 +217,16 @@ public class Main2 {
 		l1.add(new Employees("108", "Rohit", 120000, "Full Stack Developer", 8, "Delhi", "M"));
 		l1.add(new Employees("109", "Meera", 70000, "UI/UX Designer", 3, "Chennai", "F"));
 		l1.add(new Employees("110", "Kiran", 100000, "DevOps Engineer", 6, "Pune", "M"));
+		l1.add(new Employees("111", "Ananya", 88000, "Java Full Stack", 4, "Hyderabad", "F"));
+		l1.add(new Employees("112", "Suresh", 72000, "Python Developer", 3, "Bengaluru", "M"));
+		l1.add(new Employees("113", "Divya", 105000, "Java Full Stack", 7, "Chennai", "F"));
+		l1.add(new Employees("114", "Karthik", 68000, "Frontend Developer", 2, "Hyderabad", "M"));
+		l1.add(new Employees("115", "Pooja", 115000, "Java Developer", 8, "Hyderabad", "F"));
+		l1.add(new Employees("116", "Manoj", 82000, "Backend Developer", 5, "Mumbai", "M"));
+		l1.add(new Employees("117", "Ishita", 92000, "Java Full Stack", 6, "Hyderabad", "F"));
+		l1.add(new Employees("118", "Aditya", 125000, "Full Stack Developer", 9, "Delhi", "M"));
+		l1.add(new Employees("119", "Neha", 76000, "UI/UX Designer", 3, "Chennai", "F"));
+		l1.add(new Employees("120", "Varun", 108000, "DevOps Engineer", 6, "Pune", "M"));
 
 		// hydrabedLocation();
 		// GreaterThan90k();
@@ -197,10 +243,22 @@ public class Main2 {
 		// sortByExperience();
 		// first3Femaleemployees();
 		// sortBySalarySkipFirst5();
-		//convertNameToLowerCase();
-		findEmployeeHaveACharacter();
+		// convertNameToLowerCase();
+		// findEmployeeHaveACharacter();
+		//sortByLocationThenBySalaryDesc();
+		//locHydDesignationJavaFullStack();
+		//countJavaFullSTackDev();
+		//top2MostExperiencedFemale();
+		//thirdHighestPaid();
+		salaryGreaterThanAverageSalary();
+		
+		
 
 	}
+
+	
+
+
 
 
 

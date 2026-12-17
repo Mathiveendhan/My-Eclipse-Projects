@@ -149,7 +149,8 @@ public class Main1 {
 		/////////// min //////////
 //		l1.stream().min(Comparator.comparingInt(e->Integer.parseInt(e.getSalary()))).ifPresent(System.out::println);
 		
-		l1.stream().filter(e->Integer.parseInt(e.getSalary())<90000).forEach(System.out::println);
+		l1.stream().filter(e->Integer.parseInt(e.getSalary())<90000).forEach(System.out::println); 
+		
 
 	}
 }
