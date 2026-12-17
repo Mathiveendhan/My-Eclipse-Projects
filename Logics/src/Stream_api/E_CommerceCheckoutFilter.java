@@ -43,10 +43,7 @@ class Order {
 		this.amount = amount;
 		this.customerEmail = customerEmail;
 	}
-
-
-	
-	
+		
 }
 
 public class E_CommerceCheckoutFilter {
