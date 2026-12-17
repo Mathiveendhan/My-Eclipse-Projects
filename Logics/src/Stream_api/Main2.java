@@ -201,7 +201,9 @@ public class Main2 {
 	
 
 	public static void salaryGreaterThanAverageSalary() {
-		//double avgSalary=l1.stream().mapToDouble(e->e.getSalary()).average().orElse(0.0);
+		double avg=l1.stream().mapToDouble(e->e.getSalary()).average().orElse(0);
+		System.out.println("Average salary:"+avg);
+		l1.stream().filter(e->e.getSalary()>avg).forEach(e->Employees.display(e));
 	}
 
 

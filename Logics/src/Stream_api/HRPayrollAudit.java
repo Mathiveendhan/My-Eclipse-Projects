@@ -47,6 +47,13 @@ class Employee1 {
 		this.salary = salary;
 		this.yearsOfExperience = yearsOfExperience;
 	}
+
+	@Override
+	public String toString() {
+		return "Employee1 [name=" + name + ", department=" + department + ", salary=" + salary + ", yearsOfExperience="
+				+ yearsOfExperience + "]";
+	}
+
 }
 
 public class HRPayrollAudit {
@@ -56,10 +63,17 @@ public class HRPayrollAudit {
 				new Employee1("Sam", "IT", 80000, 5), new Employee1("David", "HR", 50000, 1),
 				new Employee1("Mike", "Finance", 70000, 6), new Employee1("Sara", "Finance", 90000, 3));
 
-		Map<String, Double> ans = l1.stream().filter(e -> e.getYearsOfExperience() > 2)
-				.collect(Collectors.groupingBy(e -> e.getDepartment(), Collectors.averagingDouble(e -> e.getSalary())));
+//		Map<String, Double> ans = l1.stream().filter(e -> e.getYearsOfExperience() > 2)
+//				.collect(Collectors.groupingBy(e -> e.getDepartment()
+//						,Collectors.averagingDouble(e -> e.getSalary())
+//								));
+//		ans.forEach((department, averageSalary) -> System.out.println(department + " : " + averageSalary));
 
-		ans.forEach((department, avgSalary) -> System.out.println(department + " " + avgSalary));
+		Map<String, List<Employee1>> ans = l1.stream().filter(e -> e.getYearsOfExperience() > 2)    
+				.collect(Collectors.groupingBy(e -> e.getDepartment()));
+ 
+		ans.forEach((department, Employee1) -> System.out.println(department + ":" + Employee1));
+		
 
 	}
 }
