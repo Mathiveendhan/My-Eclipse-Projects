@@ -247,6 +247,9 @@ public class Main2 {
 		});
 	}
 
+	public static void highestPaidEmployeeEachLocation() {
+		
+	}
 	public static void main(String[] args) {
 
 		l1.add(new Employees("101", "Asha", 85000, "Java Full Stack", 5, "Bengaluru", "F"));
@@ -299,8 +302,10 @@ public class Main2 {
 		//SalaryDescendingOrderdisplayNames();
 		//employeeswhoseLocationBengaluruOrHyderabad();
 		//designationEndsWithDeveloper();
-		groupByLocation();
+		//groupByLocation();
 	}
+
+
 
 
 }
