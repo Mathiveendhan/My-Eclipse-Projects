@@ -116,8 +116,8 @@ public class Main2 {
 	}
 
 	public static void top3HighestPaidEmployees() {
-		List<Employees> e1 = l1.stream().sorted(Comparator.comparingDouble(e -> ((Employees) e).getSalary()).reversed()).limit(3)
-				.collect(Collectors.toList());
+		List<Employees> e1 = l1.stream().sorted(Comparator.comparingDouble(e -> ((Employees) e).getSalary()).reversed())
+				.limit(3).collect(Collectors.toList());
 //		l1.stream().sorted(Comparator.comparingDouble(Employees::getSalary).reversed()).limit(3).forEach(Employees::display);
 		e1.forEach(Employees::display);
 	}
@@ -199,7 +199,7 @@ public class Main2 {
 //		Employees.display(e1);
 
 		Employees.display(
-				l1.stream().sorted(Comparator.comparingDouble(e -> e.getSalary())).skip(2).limit(1).findFirst().get()); //findFirst() is used to store the first value in an Optional, while get() is used to retrieve the value from the Optional.
+				l1.stream().sorted(Comparator.comparingDouble(e -> e.getSalary())).skip(2).limit(1).findFirst().get()); // findFirst() is used to store the first value in an Optional, while get() is used to retrieve the value from the Optional.
 	}
 
 	public static void employeeswhoseExperienceIsBetween3And6YearsAndSortBySalary() {
@@ -226,30 +226,31 @@ public class Main2 {
 	}
 
 	public static void SalaryDescendingOrderdisplayNames() {
-		List<Employees> ans=l1.stream().sorted(Comparator.comparingDouble(e->((Employees) e).getSalary()).reversed()).limit(3).collect(Collectors.toList());
+		List<Employees> ans = l1.stream()
+				.sorted(Comparator.comparingDouble(e -> ((Employees) e).getSalary()).reversed()).limit(3)
+				.collect(Collectors.toList());
 		ans.forEach(Employees::display);
 	}
-	
+
 	public static void employeeswhoseLocationBengaluruOrHyderabad() {
-		l1.stream().filter(e->e.getLocation().equalsIgnoreCase("Bengaluru") || e.getLocation().equalsIgnoreCase("Hyderabad")).forEach(e->Employees.display(e));
-		}
-	
-	public static void designationEndsWithDeveloper() {
-		l1.stream().filter(e->e.getDesignation().endsWith("Developer")).forEach(Employees::display);
+		l1.stream().filter(
+				e -> e.getLocation().equalsIgnoreCase("Bengaluru") || e.getLocation().equalsIgnoreCase("Hyderabad"))
+				.forEach(e -> Employees.display(e));
 	}
-	
+
+	public static void designationEndsWithDeveloper() {
+		l1.stream().filter(e -> e.getDesignation().endsWith("Developer")).forEach(Employees::display);
+	}
+
 	public static void groupByLocation() {
-		Map<String, List<Employees>> ans=l1.stream().collect(Collectors.groupingBy(e->e.getLocation()));
-//		ans.forEach((loc,emp)->System.out.println(loc+" "+Employees.display(emp)));                          //in one location,can have many employee details,so you cant use forEach like normal
-		ans.forEach((loc,emp)->{
-			System.out.println(loc+":");
+		Map<String, List<Employees>> ans = l1.stream().collect(Collectors.groupingBy(e -> e.getLocation()));
+//		ans.forEach((loc,emp)->System.out.println(loc+" "+Employees.display(emp)));                            //in one location,can have many employee details,so you cant use forEach like normal
+		ans.forEach((loc, emp) -> {
+			System.out.println(loc + ":");
 			emp.forEach(Employees::display);
 		});
 	}
 
-	public static void highestPaidEmployeeEachLocation() {
-		
-	}
 	public static void main(String[] args) {
 
 		l1.add(new Employees("101", "Asha", 85000, "Java Full Stack", 5, "Bengaluru", "F"));
@@ -299,13 +300,13 @@ public class Main2 {
 		// peekToDisplayEmployeeNames();
 		// employeeswhoseExperienceIsBetween3And6YearsAndSortBySalary();
 		// top3HighestPaidFemaleEmployees();
-		//SalaryDescendingOrderdisplayNames();
-		//employeeswhoseLocationBengaluruOrHyderabad();
-		//designationEndsWithDeveloper();
-		//groupByLocation();
+		// SalaryDescendingOrderdisplayNames();
+		// employeeswhoseLocationBengaluruOrHyderabad();
+		// designationEndsWithDeveloper();
+		// groupByLocation();
+		
+		
+		
 	}
-
-
-
 
 }

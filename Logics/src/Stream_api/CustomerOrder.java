@@ -65,14 +65,14 @@ public class CustomerOrder {
 				new CustomerOrder("Divya", false, Arrays.asList("Dosa", "Vada"), 150),
 				new CustomerOrder("Vikram", true, Arrays.asList("Pasta", "Pizza", "Coke"), 600),
 				new CustomerOrder("Meera", true, Arrays.asList("Idli", "Dosa"), 200),
-				new CustomerOrder("Rohit", false, Arrays.asList("Burger", "Pizza"), 500));
+				new CustomerOrder("Rohit", false, Arrays.asList("Burger", "Pizza"), 500)
+				);
 
 		double sum = orders.stream().mapToDouble(m -> m.getBillAMount()).sum();
 		System.out.println(sum);
 
 		orders.stream().sorted(Comparator.comparingDouble(CustomerOrder::getBillAMount).reversed()).limit(2)
 				.forEach(e -> System.out.println(e));
-		
 		
 
 	}
