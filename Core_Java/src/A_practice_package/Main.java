@@ -1,26 +1,76 @@
 package A_practice_package;
 
-import java.util.*;
-
-class Main {
-	public static void main(String[] args) {
-		int[] arr = { 1, 0, 1, 1, 0, 1, 0, 1 };
-		int l = 0, r = 1;
-		while (r < arr.length) {
-			if (arr[l] == 0) {
-				l++;
-			}
-			if (arr[r] == 0) {
-				int t = arr[r];
-				arr[r] = arr[l];
-				arr[l] = t;
-				l++;
-			}
-			r++;
+class Main{
+	public static int factorial(int n) {
+		int p=1;
+		while(n!=0) {
+			p*=n;
+			n--;
 		}
-		System.out.println(Arrays.toString(arr));
+		return p;
+	}
+	public static int check(int n) {
+		int sum=0;
+		while(n!=0) {
+			int r=n%10;
+			sum+=factorial(r);
+			n=n/10;
+		}                      
+		return sum;
+	}
+	public static void main(String[] args) {
+		int num=145;
+		System.out.println(check(num)==num);
 	}
 }
+
+//class Main{
+//	
+//	static int count=5;
+//	int count1=2;
+//	
+//	void disp() {
+//		System.out.println(count);
+//		System.out.println(count1);
+//		System.out.println("non static method");
+//	}
+//	
+//	static void disp1() {
+//		System.out.println(count);
+////		System.out.println(count1);
+//		System.out.println("static method");
+//	}                                                                   
+//	
+//	public static void main(String[] args) {
+//		Main m=new Main();
+//		
+//		disp1();
+//		m.disp();
+//		
+//	}
+//}
+
+
+
+//class Main {
+//	public static void main(String[] args) {
+//		int[] arr = { 1, 0, 1, 1, 0, 1, 0, 1 };
+//		int l = 0, r = 1;
+//		while (r < arr.length) {
+//			if (arr[l] == 0) {
+//				l++;
+//			}
+//			if (arr[r] == 0) {
+//				int t = arr[r];
+//				arr[r] = arr[l];
+//				arr[l] = t;
+//				l++;
+//			}
+//			r++;
+//		}
+//		System.out.println(Arrays.toString(arr));
+//	}
+//}
 
 //interface a{
 //	abstract void disp();
