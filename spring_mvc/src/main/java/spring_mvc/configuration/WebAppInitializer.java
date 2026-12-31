@@ -20,7 +20,7 @@ public class WebAppInitializer extends AbstractAnnotationConfigDispatcherServlet
 	@Override
 	protected String[] getServletMappings() {
 		// TODO Auto-generated method stub
-		return new String[] {"/"}; //mapping web requests to DS
+		return new String[] {"/"}; //mapping web requests to DispatcherServlet 
 	}
 
 }
