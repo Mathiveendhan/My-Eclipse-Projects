@@ -19,13 +19,8 @@ public class ProductController {
 
 	@RequestMapping("/ip")
 	@ResponseBody
-	public String insertProduct(
-			@ModelAttribute Product product) { 
-		                                         /*
-												 * @ModelAttribute automatically creates and populates the Java object
-												 * using browser form data. You don't need to manually create the object
-												 * using new Product() in your controller.
-												 */
+	public String insertProduct(@ModelAttribute Product product) {
+
 //		System.out.println(product);
 //		return "product data inserted";
 
@@ -38,3 +33,9 @@ public class ProductController {
 	}
 
 }
+
+/*
+ * @ModelAttribute automatically creates and populates the Java object using
+ * browser form data. You don't need to manually create the object using new
+ * Product() in your controller.
+ */

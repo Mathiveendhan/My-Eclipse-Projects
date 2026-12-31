@@ -9,13 +9,8 @@ import jakarta.persistence.Persistence;
 import spring_mvc.entity.Product;
 
 @Component
-public class ProductDao { 
-	
-	                      /* 
-                             A DAO (Data Access Object) with Hibernate is a design pattern that separates
-							 database operations (CRUD and queries) from your business logic, using
-							 Hibernate (or JPA) under the hood to talk to the database 
-						  */
+public class ProductDao {
+
 	EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("dev");
 	EntityManager entityManager = entityManagerFactory.createEntityManager();
 	EntityTransaction entityTransaction = entityManager.getTransaction();
@@ -28,3 +23,9 @@ public class ProductDao {
 
 	}
 }
+
+/*
+ * A DAO (Data Access Object) with Hibernate is a design pattern that separates
+ * database operations (CRUD and queries) from your business logic, using
+ * Hibernate (or JPA) under the hood to talk to the database
+ */

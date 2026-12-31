@@ -1,0 +1,48 @@
+@ModelAttribute Product product
+
+Spring automatically:
+Creates a new Product object.
+Reads the form parameters.
+Calls the corresponding setter methods.
+Stores the submitted values in that object.
+
+Internally, it is similar to:
+
+java
+Product product = new Product();
+product.setId(101);
+product.setName("Laptop");
+product.setPrice(45000);
+
+So yes, Spring creates the Product object automatically!
+
+
+
+
+A DAO (Data Access Object) with Hibernate is a design pattern that separates database operations (CRUD and queries) from your business logic, 
+using Hibernate (or JPA) under the hood to talk to the database
+
+
+
+
+@ModelAttribute automatically creates and populates the Java object using browser form data.
+You don't need to manually create the object using new Product() in your controller.
+
+
+
+
+
+Different values of hbm2ddl.auto   (in persistence.xml file)
+
+create  ---  Creates tables every time Hibernate starts. Existing tables are dropped first.
+update  ---  Updates the schema without intentionally dropping existing data.
+create-drop  --- Creates tables at startup and drops them when the SessionFactory closes.
+validate  --- Checks whether the database schema matches the entity mappings.
+none  ---  Does not automatically manage the schema.
+
+
+
+
+In the configuration class, to scan multiple packages, we have to specify all the package names in the basePackages attribute. 
+This allows Spring to scan those packages and automatically create beans for the Spring-managed classes annotated with @Component.
+@ComponentScan(basePackages = "spring_mvc.controller,spring_mvc.Dao")   //package name
