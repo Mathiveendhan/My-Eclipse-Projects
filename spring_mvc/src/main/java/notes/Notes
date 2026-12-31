@@ -1,6 +1,7 @@
 @ModelAttribute Product product
 
 Spring automatically:
+
 Creates a new Product object.
 Reads the form parameters.
 Calls the corresponding setter methods.
